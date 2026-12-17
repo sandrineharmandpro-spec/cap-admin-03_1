@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capadmin03 — Gestion et assistance administrative</title>
+  <style>
+    :root {
+      --navy: #0f2c4c;
+      --navy-dark: #091c31;
+      --teal: #0e7c86;
+      --teal-light: #16a3b0;
+      --bg: #f5f8fa;
+      --surface: #ffffff;
+      --text: #1c2b3a;
+      --muted: #546678;
+      --border: #dce5ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--teal) 100%);
+      color: #ffffff;
+      padding: 1.25rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      opacity: 0.92;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero {
+      max-width: 680px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e6f2f5;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--teal-light);
+      color: #ffffff;
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #128e9a;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    main {
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 44, 76, 0.04);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      margin-bottom: 1rem;
+    }
+
+    .contact-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      font-weight: 700;
+      display: block;
+    }
+
+    .contact-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    form label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #c7d4df;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    form input:focus,
+    form textarea:focus {
+      outline: 2px solid var(--teal);
+      border-color: var(--teal);
+    }
+
+    .form-status {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #cbd8e3;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#top" class="brand">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffffff" fill-opacity="0.14"/>
+            <circle cx="28" cy="32" r="14" stroke="#ffffff" stroke-width="3"/>
+            <polygon points="28,14 32,28 46,32 32,36 28,50 24,36 10,32 24,28" fill="#22c3d1"/>
+            <path d="M36 14H50L54 18V50H36" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="40" y1="26" x2="49" y2="26" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="33" x2="49" y2="33" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="40" x2="47" y2="40" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>Capadmin03</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#mentions">Mentions légales</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="badge">Gestion et assistance administrative</div>
+        <h1>Gagnez du temps sur votre organisation administrative</h1>
+        <p>
+          Accompagnement administratif fiable et structuré pour les professionnels, artisans, TPE et indépendants.
+        </p>
+        <div class="cta-group">
+          <a href="#contact" class="btn-primary">Demander un accompagnement</a>
+          <a href="tel:0666445531" class="btn-secondary">06 66 44 55 31</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="services">
+        <h2 class="section-title">Prestations de gestion et d'assistance administrative</h2>
+        <p class="section-subtitle">Un soutien clair et rigoureux pour structurer votre quotidien professionnel.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Suivi administratif &amp; classement</h3>
+            <p>Classement, archivage numérique ou papier, mise en forme de courriers et suivi des dossiers courants.</p>
+          </div>
+          <div class="card">
+            <h3>Préparation de devis &amp; factures</h3>
+            <p>Édition, suivi des règlements, relances courtoises et préparation des éléments à transmettre à votre expert-comptable.</p>
+          </div>
+          <div class="card">
+            <h3>Relation clients &amp; organisation</h3>
+            <p>Gestion des demandes entrantes, prise de rendez-vous, tableaux de bord et coordination de vos démarches.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Échangeons sur vos besoins ponctuels ou réguliers.</p>
+        <div class="contact-grid">
+          <div class="card">
+            <div class="contact-item">
+              <span class="contact-label">Téléphone</span>
+              <a href="tel:0666445531" class="contact-value">06 66 44 55 31</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Adresse e-mail</span>
+              <a href="mailto:capadmin03@gmail.com" class="contact-value">capadmin03@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Activité</span>
+              <span class="contact-value">Gestion et assistance administrative</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">SIREN</span>
+              <span class="contact-value">134 218 593</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="contactForm">
+              <label for="nom">Nom ou entreprise</label>
+              <input type="text" id="nom" name="nom" required placeholder="Votre nom ou raison sociale" />
+
+              <label for="email">Votre e-mail</label>
+              <input type="email" id="email" name="email" required placeholder="exemple@domaine.fr" />
+
+              <label for="message">Votre besoin</label>
+              <textarea id="message" name="message" rows="4" required placeholder="Décrivez brièvement vos besoins administratifs..."></textarea>
+
+              <button type="submit" class="btn-primary">Préparer le message</button>
+              <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="mentions">
+        <div class="card">
+          <h3>Mentions légales</h3>
+          <p>
+            <strong>Capadmin03</strong> — Activité de gestion et assistance administrative. Numéro SIREN : <strong>134 218 593</strong>. Contact : <a href="mailto:capadmin03@gmail.com">capadmin03@gmail.com</a> — <a href="tel:0666445531">06 66 44 55 31</a>. Pensez à compléter vos nom, prénom, mention d'entrepreneur individuel (EI) et coordonnées d'hébergement avant la mise en ligne.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Capadmin03 — Gestion et assistance administrative</span>
+      <span>SIREN 134 218 593 · capadmin03@gmail.com · 06 66 44 55 31</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nom = document.getElementById("nom").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var msg = document.getElementById("message").value.trim();
+      var subject = encodeURIComponent("Demande d'assistance administrative - " + nom);
+      var body = encodeURIComponent("Nom / Entreprise : " + nom + "
+E-mail : " + email + "
+
+Message :
+" + msg);
+      window.location.href = "mailto:capadmin03@gmail.com?subject=" + subject + "&body=" + body;
+      document.getElementById("formStatus").textContent =
+        "Votre client de messagerie s'ouvre avec le message prêt à être envoyé à capadmin03@gmail.com.";
+    });
+  </script>
+</body>
+</html>
